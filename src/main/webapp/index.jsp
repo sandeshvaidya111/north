@@ -13,7 +13,7 @@ body {
 
 /* Sky */
 .sky {
-    background: linear-gradient(#87CEEB, #cceeff);
+    background: linear-gradient(#87CEEB, #b0e0ff);
     width: 100%;
     height: 100vh;
     position: relative;
@@ -39,14 +39,24 @@ body {
     background: gold;
     border-radius: 50%;
     position: absolute;
-    bottom: -50px;
+    bottom: 200px;
     left: 70%;
-    animation: rise 12s infinite alternate;
 }
 
-@keyframes rise {
-    from { bottom: -50px; }
-    to { bottom: 320px; }
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
 }
 
 /* Realistic Clouds */
@@ -86,7 +96,7 @@ body {
     to { left: 110%; }
 }
 
-/* Eagles (CSS birds) */
+/* Eagles */
 .eagle {
     position: absolute;
     width: 30px;
@@ -122,45 +132,36 @@ body {
     to { left: 110%; }
 }
 
-/* Mountains */
-.mountain {
-    width: 0;
-    height: 0;
-    border-left: 250px solid transparent;
-    border-right: 250px solid transparent;
-    border-bottom: 350px solid #556B2F;
-    position: absolute;
-    bottom: 120px;
-}
-
-/* Ground */
-.ground {
-    background: #2e8b57;
-    height: 150px;
-    width: 100%;
+/* Sea */
+.sea {
     position: absolute;
     bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(#1e90ff, #003f87);
+    overflow: hidden;
 }
 
-/* Realistic Trees */
-.tree {
+/* Waves */
+.wave {
     position: absolute;
-    bottom: 150px;
+    width: 200%;
+    height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 100%;
+    top: 20px;
+    animation: waveMove 8s linear infinite;
 }
 
-.trunk {
-    width: 20px;
-    height: 60px;
-    background: #8B4513;
-    margin: auto;
+.wave2 {
+    top: 70px;
+    opacity: 0.15;
+    animation-duration: 12s;
 }
 
-.leaves {
-    width: 120px;
-    height: 100px;
-    background: radial-gradient(circle at 30% 30%, #228B22, #006400);
-    border-radius: 50%;
-    margin-left: -50px;
+@keyframes waveMove {
+    from { left: -100%; }
+    to { left: 0%; }
 }
 </style>
 </head>
@@ -179,6 +180,13 @@ body {
     <!-- Sun -->
     <div class="sun"></div>
 
+    <!-- Stars -->
+    <div class="star" style="top:40px; left:100px;"></div>
+    <div class="star" style="top:80px; left:300px;"></div>
+    <div class="star" style="top:60px; left:600px;"></div>
+    <div class="star" style="top:30px; left:900px;"></div>
+    <div class="star" style="top:100px; left:1200px;"></div>
+
     <!-- Clouds -->
     <div class="cloud" style="top:60px; animation-delay:0s;"></div>
     <div class="cloud" style="top:130px; animation-delay:10s;"></div>
@@ -189,30 +197,12 @@ body {
     <div class="eagle" style="top:140px; animation-delay:3s;"></div>
     <div class="eagle" style="top:180px; animation-delay:6s;"></div>
 
-    <!-- Mountains -->
-    <div class="mountain" style="left:100px;"></div>
-    <div class="mountain" style="left:450px;"></div>
-
-    <!-- Trees -->
-    <div class="tree" style="left:200px;">
-        <div class="leaves"></div>
-        <div class="trunk"></div>
+    <!-- Sea -->
+    <div class="sea">
+        <div class="wave"></div>
+        <div class="wave wave2"></div>
     </div>
-
-    <div class="tree" style="left:500px;">
-        <div class="leaves"></div>
-        <div class="trunk"></div>
-    </div>
-
-    <div class="tree" style="left:800px;">
-        <div class="leaves"></div>
-        <div class="trunk"></div>
-    </div>
-
-    <!-- Ground -->
-    <div class="ground"></div>
 
 </div>
 </body>
 </html>
-
