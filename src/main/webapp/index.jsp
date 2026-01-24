@@ -22,8 +22,8 @@ body {
 /* Text */
 .text {
     text-align: center;
-    padding-top: 30px;
-    z-index: 10;
+    padding-top: 20px;
+    z-index: 5;
     position: relative;
 }
 
@@ -39,14 +39,15 @@ body {
     background: gold;
     border-radius: 50%;
     position: absolute;
-    left: 70%;
-    bottom: -120px;
-    animation: sunrise 15s infinite alternate ease-in-out;
+    left: 65%;
+    bottom: 150px;
+    animation: sunrise 12s infinite alternate ease-in-out;
+    z-index: 2;
 }
 
 @keyframes sunrise {
-    from { bottom: -120px; }
-    to   { bottom: 320px; }
+    from { transform: translateY(150px); }
+    to   { transform: translateY(-150px); }
 }
 
 /* Stars */
@@ -56,12 +57,11 @@ body {
     height: 2px;
     background: white;
     border-radius: 50%;
-    opacity: 0.6;
     animation: twinkle 2s infinite alternate;
 }
 
 @keyframes twinkle {
-    from { opacity: 0.2; }
+    from { opacity: 0.3; }
     to   { opacity: 1; }
 }
 
@@ -74,6 +74,7 @@ body {
     border-radius: 50px;
     opacity: 0.95;
     animation: moveclouds 40s linear infinite;
+    z-index: 3;
 }
 
 .cloud::before, .cloud::after {
@@ -83,57 +84,11 @@ body {
     border-radius: 50%;
 }
 
-.cloud::before {
-    width: 70px;
-    height: 70px;
-    left: 20px;
-    top: -30px;
-}
-
-.cloud::after {
-    width: 90px;
-    height: 90px;
-    right: 20px;
-    top: -40px;
-}
+.cloud::before { width: 70px; height: 70px; left: 20px; top: -30px; }
+.cloud::after  { width: 90px; height: 90px; right: 20px; top: -40px; }
 
 @keyframes moveclouds {
     from { left: -200px; }
-    to   { left: 110%; }
-}
-
-/* Eagles */
-.eagle {
-    position: absolute;
-    width: 30px;
-    height: 10px;
-    border-top: 3px solid #5C4033;
-    border-radius: 50%;
-    animation: fly 15s linear infinite;
-}
-
-.eagle::before,
-.eagle::after {
-    content: '';
-    position: absolute;
-    width: 15px;
-    height: 8px;
-    border-top: 2px solid #5C4033;
-    border-radius: 50%;
-}
-
-.eagle::before {
-    left: -12px;
-    transform: rotate(-20deg);
-}
-
-.eagle::after {
-    right: -12px;
-    transform: rotate(20deg);
-}
-
-@keyframes fly {
-    from { left: -50px; }
     to   { left: 110%; }
 }
 
@@ -143,7 +98,8 @@ body {
     bottom: 0;
     width: 100%;
     height: 220px;
-    background: linear-gradient(#1e90ff, #003f87);
+    background: linear-gradient(#0077be, #003f87);
+    z-index: 1;
     overflow: hidden;
 }
 
@@ -151,8 +107,8 @@ body {
 .wave {
     position: absolute;
     width: 200%;
-    height: 40px;
-    background: rgba(255,255,255,0.2);
+    height: 30px;
+    background: rgba(255,255,255,0.25);
     border-radius: 100%;
     top: 30px;
     animation: waveMove 8s linear infinite;
@@ -160,7 +116,7 @@ body {
 
 .wave2 {
     top: 90px;
-    opacity: 0.15;
+    opacity: 0.2;
     animation-duration: 12s;
 }
 
@@ -172,23 +128,24 @@ body {
 /* Ship */
 .ship {
     position: absolute;
-    bottom: 80px;
+    bottom: 60px;
     left: -150px;
-    width: 120px;
+    width: 140px;
     height: 40px;
-    background: #654321;
+    background: #8B4513;
     border-radius: 0 0 40px 40px;
-    animation: sail 20s linear infinite;
+    animation: sail 18s linear infinite;
+    z-index: 4;
 }
 
-/* Ship top */
+/* Mast */
 .ship::before {
     content: "";
     position: absolute;
-    top: -40px;
-    left: 50px;
+    bottom: 40px;
+    left: 70px;
     width: 4px;
-    height: 40px;
+    height: 50px;
     background: black;
 }
 
@@ -196,8 +153,8 @@ body {
 .ship::after {
     content: "";
     position: absolute;
-    top: -35px;
-    left: 54px;
+    bottom: 55px;
+    left: 74px;
     width: 0;
     height: 0;
     border-top: 30px solid transparent;
@@ -206,7 +163,7 @@ body {
 }
 
 @keyframes sail {
-    from { left: -150px; }
+    from { left: -200px; }
     to   { left: 110%; }
 }
 </style>
@@ -227,4 +184,26 @@ body {
     <div class="sun"></div>
 
     <!-- Stars -->
-    <div class="sta
+    <div class="star" style="top:40px; left:100px;"></div>
+    <div class="star" style="top:70px; left:300px;"></div>
+    <div class="star" style="top:50px; left:600px;"></div>
+    <div class="star" style="top:30px; left:900px;"></div>
+    <div class="star" style="top:90px; left:1200px;"></div>
+
+    <!-- Clouds -->
+    <div class="cloud" style="top:60px;"></div>
+    <div class="cloud" style="top:130px; animation-delay:10s;"></div>
+    <div class="cloud" style="top:200px; animation-delay:20s;"></div>
+
+    <!-- Sea -->
+    <div class="sea">
+        <div class="wave"></div>
+        <div class="wave wave2"></div>
+
+        <!-- Ship -->
+        <div class="ship"></div>
+    </div>
+
+</div>
+</body>
+</html>
