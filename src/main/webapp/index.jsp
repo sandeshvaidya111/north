@@ -32,15 +32,21 @@ body {
 .r3 { color: green; }
 .r4 { color: blue; }
 
-/* Sun */
+/* Rising Sun */
 .sun {
     width: 100px;
     height: 100px;
     background: gold;
     border-radius: 50%;
     position: absolute;
-    bottom: 200px;
     left: 70%;
+    bottom: -120px;
+    animation: sunrise 15s infinite alternate ease-in-out;
+}
+
+@keyframes sunrise {
+    from { bottom: -120px; }
+    to   { bottom: 320px; }
 }
 
 /* Stars */
@@ -50,16 +56,16 @@ body {
     height: 2px;
     background: white;
     border-radius: 50%;
-    opacity: 0.8;
+    opacity: 0.6;
     animation: twinkle 2s infinite alternate;
 }
 
 @keyframes twinkle {
     from { opacity: 0.2; }
-    to { opacity: 1; }
+    to   { opacity: 1; }
 }
 
-/* Realistic Clouds */
+/* Clouds */
 .cloud {
     position: absolute;
     background: white;
@@ -93,7 +99,7 @@ body {
 
 @keyframes moveclouds {
     from { left: -200px; }
-    to { left: 110%; }
+    to   { left: 110%; }
 }
 
 /* Eagles */
@@ -103,7 +109,6 @@ body {
     height: 10px;
     border-top: 3px solid #5C4033;
     border-radius: 50%;
-    transform: rotate(10deg);
     animation: fly 15s linear infinite;
 }
 
@@ -129,7 +134,7 @@ body {
 
 @keyframes fly {
     from { left: -50px; }
-    to { left: 110%; }
+    to   { left: 110%; }
 }
 
 /* Sea */
@@ -137,7 +142,7 @@ body {
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 200px;
+    height: 220px;
     background: linear-gradient(#1e90ff, #003f87);
     overflow: hidden;
 }
@@ -149,19 +154,60 @@ body {
     height: 40px;
     background: rgba(255,255,255,0.2);
     border-radius: 100%;
-    top: 20px;
+    top: 30px;
     animation: waveMove 8s linear infinite;
 }
 
 .wave2 {
-    top: 70px;
+    top: 90px;
     opacity: 0.15;
     animation-duration: 12s;
 }
 
 @keyframes waveMove {
     from { left: -100%; }
-    to { left: 0%; }
+    to   { left: 0%; }
+}
+
+/* Ship */
+.ship {
+    position: absolute;
+    bottom: 80px;
+    left: -150px;
+    width: 120px;
+    height: 40px;
+    background: #654321;
+    border-radius: 0 0 40px 40px;
+    animation: sail 20s linear infinite;
+}
+
+/* Ship top */
+.ship::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 50px;
+    width: 4px;
+    height: 40px;
+    background: black;
+}
+
+/* Sail */
+.ship::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 54px;
+    width: 0;
+    height: 0;
+    border-top: 30px solid transparent;
+    border-bottom: 30px solid transparent;
+    border-left: 50px solid white;
+}
+
+@keyframes sail {
+    from { left: -150px; }
+    to   { left: 110%; }
 }
 </style>
 </head>
@@ -181,28 +227,4 @@ body {
     <div class="sun"></div>
 
     <!-- Stars -->
-    <div class="star" style="top:40px; left:100px;"></div>
-    <div class="star" style="top:80px; left:300px;"></div>
-    <div class="star" style="top:60px; left:600px;"></div>
-    <div class="star" style="top:30px; left:900px;"></div>
-    <div class="star" style="top:100px; left:1200px;"></div>
-
-    <!-- Clouds -->
-    <div class="cloud" style="top:60px; animation-delay:0s;"></div>
-    <div class="cloud" style="top:130px; animation-delay:10s;"></div>
-    <div class="cloud" style="top:200px; animation-delay:20s;"></div>
-
-    <!-- Eagles -->
-    <div class="eagle" style="top:100px;"></div>
-    <div class="eagle" style="top:140px; animation-delay:3s;"></div>
-    <div class="eagle" style="top:180px; animation-delay:6s;"></div>
-
-    <!-- Sea -->
-    <div class="sea">
-        <div class="wave"></div>
-        <div class="wave wave2"></div>
-    </div>
-
-</div>
-</body>
-</html>
+    <div class="sta
