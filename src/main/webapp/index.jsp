@@ -19,6 +19,19 @@ body {
     position: relative;
 }
 
+/* Text */
+.text {
+    text-align: center;
+    padding-top: 30px;
+    z-index: 10;
+    position: relative;
+}
+
+.r1 { color: red; }
+.r2 { color: orange; }
+.r3 { color: green; }
+.r4 { color: blue; }
+
 /* Sun */
 .sun {
     width: 100px;
@@ -27,74 +40,109 @@ body {
     border-radius: 50%;
     position: absolute;
     bottom: -50px;
-    left: 50%;
-    animation: rise 10s infinite alternate;
+    left: 70%;
+    animation: rise 12s infinite alternate;
 }
 
 @keyframes rise {
     from { bottom: -50px; }
-    to { bottom: 300px; }
+    to { bottom: 320px; }
 }
 
-/* Clouds */
+/* Realistic Clouds */
 .cloud {
-    background: white;
-    border-radius: 50px;
     position: absolute;
-    width: 120px;
-    height: 50px;
-    opacity: 0.9;
-    animation: moveclouds 20s linear infinite;
+    background: white;
+    width: 160px;
+    height: 60px;
+    border-radius: 50px;
+    opacity: 0.95;
+    animation: moveclouds 40s linear infinite;
 }
 
-.cloud:before, .cloud:after {
-    content: "";
+.cloud::before, .cloud::after {
+    content: '';
     position: absolute;
     background: white;
     border-radius: 50%;
 }
 
-.cloud:before { width: 50px; height: 50px; left: -20px; top: 0; }
-.cloud:after  { width: 60px; height: 60px; right: -30px; top: -10px; }
-
-@keyframes moveclouds {
-    from { left: -150px; }
-    to   { left: 110%; }
+.cloud::before {
+    width: 70px;
+    height: 70px;
+    left: 20px;
+    top: -30px;
 }
 
-/* Birds */
-.bird {
+.cloud::after {
+    width: 90px;
+    height: 90px;
+    right: 20px;
+    top: -40px;
+}
+
+@keyframes moveclouds {
+    from { left: -200px; }
+    to { left: 110%; }
+}
+
+/* Eagles (CSS birds) */
+.eagle {
     position: absolute;
-    font-size: 30px;
-    animation: fly 12s linear infinite;
+    width: 30px;
+    height: 10px;
+    border-top: 3px solid #5C4033;
+    border-radius: 50%;
+    transform: rotate(10deg);
+    animation: fly 15s linear infinite;
+}
+
+.eagle::before,
+.eagle::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 8px;
+    border-top: 2px solid #5C4033;
+    border-radius: 50%;
+}
+
+.eagle::before {
+    left: -12px;
+    transform: rotate(-20deg);
+}
+
+.eagle::after {
+    right: -12px;
+    transform: rotate(20deg);
 }
 
 @keyframes fly {
-    from { left: -50px; top: 100px; }
-    to { left: 110%; top: 80px; }
+    from { left: -50px; }
+    to { left: 110%; }
 }
 
 /* Mountains */
 .mountain {
     width: 0;
     height: 0;
-    border-left: 200px solid transparent;
-    border-right: 200px solid transparent;
-    border-bottom: 300px solid #556B2F;
+    border-left: 250px solid transparent;
+    border-right: 250px solid transparent;
+    border-bottom: 350px solid #556B2F;
     position: absolute;
-    bottom: 150px;
+    bottom: 120px;
 }
 
-/* Forest */
+/* Ground */
 .ground {
-    background: #228B22;
+    background: #2e8b57;
     height: 150px;
     width: 100%;
     position: absolute;
     bottom: 0;
 }
 
-/* Tree */
+/* Realistic Trees */
 .tree {
     position: absolute;
     bottom: 150px;
@@ -108,25 +156,11 @@ body {
 }
 
 .leaves {
-    width: 80px;
-    height: 80px;
-    background: #006400;
+    width: 120px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #228B22, #006400);
     border-radius: 50%;
-    margin-left: -30px;
-}
-
-/* Rainbow text */
-.r1 { color: red; }
-.r2 { color: orange; }
-.r3 { color: yellow; }
-.r4 { color: green; }
-.r5 { color: blue; }
-.r6 { color: indigo; }
-.r7 { color: violet; }
-
-.text {
-    text-align: center;
-    padding-top: 40px;
+    margin-left: -50px;
 }
 </style>
 </head>
@@ -147,17 +181,17 @@ body {
 
     <!-- Clouds -->
     <div class="cloud" style="top:60px; animation-delay:0s;"></div>
-    <div class="cloud" style="top:120px; animation-delay:5s;"></div>
-    <div class="cloud" style="top:180px; animation-delay:10s;"></div>
+    <div class="cloud" style="top:130px; animation-delay:10s;"></div>
+    <div class="cloud" style="top:200px; animation-delay:20s;"></div>
 
-    <!-- Birds -->
-    <div class="bird" style="top:100px;">🐦</div>
-    <div class="bird" style="top:130px; animation-delay:2s;">🐦</div>
-    <div class="bird" style="top:160px; animation-delay:4s;">🐦</div>
+    <!-- Eagles -->
+    <div class="eagle" style="top:100px;"></div>
+    <div class="eagle" style="top:140px; animation-delay:3s;"></div>
+    <div class="eagle" style="top:180px; animation-delay:6s;"></div>
 
     <!-- Mountains -->
     <div class="mountain" style="left:100px;"></div>
-    <div class="mountain" style="left:400px;"></div>
+    <div class="mountain" style="left:450px;"></div>
 
     <!-- Trees -->
     <div class="tree" style="left:200px;">
